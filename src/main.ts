@@ -1,21 +1,13 @@
 import Phaser from 'phaser';
-
-export const DESIGN_WIDTH = 1920;
-export const DESIGN_HEIGHT = 1080;
+import { RoomScene } from './engine/RoomScene';
+import { DESIGN_HEIGHT, DESIGN_WIDTH } from './engine/tuning';
 
 /** Soot charcoal from the GDD palette: canvas clear colour and letterbox. */
 const SOOT_CHARCOAL = '#242220';
 
-/** Placeholder scene so the scaffold boots. The engine lane replaces it. */
-class BootScene extends Phaser.Scene {
-  constructor() {
-    super('boot');
-  }
-}
-
 declare global {
   interface Window {
-    /** Exposed for the Playwright visual check and console debugging. */
+    /** Exposed for the Playwright visual checks and console debugging. */
     game?: Phaser.Game;
   }
 }
@@ -30,5 +22,5 @@ window.game = new Phaser.Game({
     mode: Phaser.Scale.FIT,
     autoCenter: Phaser.Scale.CENTER_BOTH,
   },
-  scene: [BootScene],
+  scene: [RoomScene],
 });
