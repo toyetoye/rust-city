@@ -1,0 +1,24 @@
+{
+  "src": [
+    "foley.ogg",
+    "foley.wav"
+  ],
+  "sprite": {
+    "footstep": [
+      0,
+      110
+    ],
+    "servo": [
+      210,
+      439
+    ],
+    "clunk": [
+      749,
+      1111
+    ],
+    "sigh": [
+      1960,
+      572
+    ]
+  }
+}

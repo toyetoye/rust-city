@@ -1,0 +1,138 @@
+{
+  "tock-base": {
+    "w": 120,
+    "h": 56
+  },
+  "tock-body": {
+    "w": 110,
+    "h": 92
+  },
+  "tock-neck": {
+    "w": 40,
+    "h": 100
+  },
+  "tock-head": {
+    "w": 96,
+    "h": 60
+  },
+  "tock-arm": {
+    "w": 116,
+    "h": 28
+  },
+  "flit": {
+    "w": 56,
+    "h": 40
+  },
+  "item-wire": {
+    "w": 96,
+    "h": 96
+  },
+  "item-magnet": {
+    "w": 96,
+    "h": 96
+  },
+  "item-magline": {
+    "w": 96,
+    "h": 96
+  },
+  "item-handwheel": {
+    "w": 96,
+    "h": 96
+  },
+  "item-oilcan": {
+    "w": 96,
+    "h": 96
+  },
+  "item-bulb": {
+    "w": 96,
+    "h": 96
+  },
+  "bar": {
+    "w": 1920,
+    "h": 124
+  },
+  "handle-up": {
+    "w": 64,
+    "h": 64
+  },
+  "handle-down": {
+    "w": 64,
+    "h": 64
+  },
+  "bubble": {
+    "w": 320,
+    "h": 240
+  },
+  "glyph-gauge-slack": {
+    "w": 96,
+    "h": 96
+  },
+  "glyph-wheel-outline": {
+    "w": 96,
+    "h": 96
+  },
+  "glyph-stretch-up": {
+    "w": 96,
+    "h": 96
+  },
+  "glyph-crouch-down": {
+    "w": 96,
+    "h": 96
+  },
+  "glyph-balance": {
+    "w": 96,
+    "h": 96
+  },
+  "shade": {
+    "w": 960,
+    "h": 540
+  },
+  "valve-panel": {
+    "w": 1200,
+    "h": 820
+  },
+  "valve-wheel": {
+    "w": 220,
+    "h": 220
+  },
+  "gauge-face": {
+    "w": 256,
+    "h": 256
+  },
+  "gauge-wedge": {
+    "w": 256,
+    "h": 256
+  },
+  "gauge-needle": {
+    "w": 24,
+    "h": 120
+  },
+  "board-panel": {
+    "w": 900,
+    "h": 900
+  },
+  "bar-straight": {
+    "w": 170,
+    "h": 170
+  },
+  "bar-straight-lit": {
+    "w": 170,
+    "h": 170
+  },
+  "bar-elbow": {
+    "w": 170,
+    "h": 170
+  },
+  "bar-elbow-lit": {
+    "w": 170,
+    "h": 170
+  },
+  "bar-tee": {
+    "w": 170,
+    "h": 170
+  },
+  "bar-tee-lit": {
+    "w": 170,
+    "h": 170
+  }
+}
