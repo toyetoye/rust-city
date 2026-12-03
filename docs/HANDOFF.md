@@ -81,7 +81,7 @@ The locked types live in `src/types/game.ts`. The `export type` function signatu
 - Flit uses the first eligible step in table order and returns the authored anchor for that hotspot in the current room. The lightbulb uses the [Tier 1 rules](features/lamp-quarter-slice/design.md#rules). The M2 sketchbook key mentioned in the GDD is outside the two Phase 1 panels.
 
 ## Phase 2 ownership
-- **PM:** scaffold and contract are done (see above). Still open for a ruling: `src/main.ts`, `qa/**`, `scripts/**` and `.gitignore` are not listed in `AGENTS.md`. The engine lane will need to edit `src/main.ts` to register its scenes, and both lanes will want to add visual checks under `qa/`.
+- **PM:** scaffold and contract are done (see above). Ruled 2026-12-03 and written into `AGENTS.md`: Claude owns `src/main.ts` and `qa/engine-*.spec.ts`; Codex owns `qa/codex-*.spec.ts`; the PM owns `qa/scaffold.spec.ts`, `scripts/**`, `.gitignore` and, while worktrees run in parallel, this file. During a parallel sprint each agent writes its handoff to `docs/handoff-claude.md` or `docs/handoff-codex.md`.
 - **Codex, `src/state/**` and `tests/**`:**
   - the slice state machine from the slice note's Rules, and the recipe graph;
   - the reach test (reach-and-stretch rule 6) as a pure function, shared by the game and the debug editor;
@@ -90,7 +90,7 @@ The locked types live in `src/types/game.ts`. The `export type` function signatu
   - a test over the real state module that fails on a progression dead end, plus panel solver, save/reload and cancellation coverage.
 
 ## Open Next Steps
-1. PM spawns the Phase 2 worktrees from `main` and rules on the unlisted paths above.
+1. PM spawns the Phase 2 worktrees from `main`.
 2. Claude authors the three `src/rooms/` manifests and engine flow with the M1 debug editor. Codex implements the pure state and tests in its lane.
 3. Early M1 art review covers one finished prop, one finished background and the Codex CLI master still and sprite style spike. The M3 animation route follows review of the still.
 
