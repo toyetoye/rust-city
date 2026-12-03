@@ -17,3 +17,7 @@ Both Claude Code and OpenAI Codex work on this repository via separate git workt
 
 ## Verification Gate
 - Every gameplay/visual change requires running unit tests AND capturing a headless Playwright screenshot to verify layout, scale, and contrast before declaring done.
+
+## Windows sprite forge
+- Always invoke Python for `agent-sprite-forge` via `C:\Python313\python.exe` with `$env:PYTHONUTF8 = '1'` set in PowerShell.
+- M1 uses the Codex CLI for Tock's master still and the sprite style spike in `assets/sprites/**`. Choose the M3 animation path after reviewing the M1 still. The options are a `vex` modular rig and an image-to-video route with a configured key.

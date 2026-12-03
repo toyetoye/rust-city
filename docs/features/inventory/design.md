@@ -12,10 +12,10 @@ Tock keeps what he finds in a hatch in his chest. The player sees it as a rusty 
    2. on a hotspot → try to **use**, with the same walk-and-reach resolution as a click ([reach and stretch](../reach-and-stretch/design.md));
    3. anywhere else → the item springs back to its slot.
 4. **Combine.** Recipes are unordered pairs. If the pair is a recipe, both items leave the bar and the result appears in the lower-numbered of the two slots, with a snap and a small puff of rust. If not, both wobble, a dull clank plays, and nothing changes.
-5. **Use.** Each hotspot lists the items it accepts in its current state. An accepted item is consumed and the hotspot's script runs. Anything else makes Tock shake his head and the item springs back.
+5. **Use.** Each hotspot accepts items according to its current puzzle state. At the end of the walk, recheck the current room, reach, item and prerequisites. Commit consumption, the reward if any, and flags together on success. Anything else leaves the slot order unchanged and gives the appropriate use or reach feedback.
 6. **Nothing is wasted.** An item leaves the inventory only through a successful recipe or an accepted use. There is no drop, no trash, and no hotspot that eats a wrong item.
 7. Slots keep their order; a gap left by a used item is closed by sliding later items left.
-8. A drag cannot start during a pickup, a use or trade animation, a mini-game or a room transition: a press on a slot then does nothing and is not queued. Starting a drag while Tock is still walking toward a pickup or a use cancels that pending action and stops him where he is; the item meant for the use stays in its slot. Together these mean an item never arrives while another is on the cursor.
+8. A drag cannot start during a pickup, use or trade animation, flinch, stretch step, mini-game or room transition. Starting a drag during a walk stops Tock at his current feet position and clears the pending action and exit gesture before lifting the item. This applies to walks for pickups, uses, panels and exits. A canceled walk has no arrival callback. During the drag, only its drop or cancellation resolves the cursor item.
 
 The slice's items and its single recipe are listed in [the slice note](../lamp-quarter-slice/design.md#items).
 
@@ -35,7 +35,7 @@ The slice's items and its single recipe are listed in [the slice note](../lamp-q
 - An item dropped on its own slot springs back; it is not a combine attempt.
 - An item dragged onto a hotspot Tock cannot reach: he walks there first; if the use then fails for height, the item springs back and the usual miss feedback plays.
 - The bar's reveal band overlaps high hotspots in some rooms: a click (not a drag) on a hotspot under the open bar goes to the bar; room art keeps grab points below the band.
-- Save and load restore the slot order exactly.
+- Canceling a drag, including lost pointer capture or window focus, leaves the item in its original slot. Drag and pending walk state are transient. Save and load preserve the exact slot order and only completed pickups, recipes and uses.
 - Pressing a slot while a new item is still flying to the bar: nothing happens until the item has landed (rule 8).
 
 ## Non-goals
@@ -47,3 +47,4 @@ The slice's items and its single recipe are listed in [the slice note](../lamp-q
 ## History
 - 2026-12-03: designed.
 - 2026-12-03: PM rulings: examine deferred; rule 8 reworded so no item can arrive mid-drag.
+- 2026-12-03: Phase 1 review specified atomic item use, walk cancellation and drag recovery.
