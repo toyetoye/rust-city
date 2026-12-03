@@ -7,12 +7,7 @@ import type { GameAction, Height, RoomManifest } from '../src/types/game';
  * inventory drag, both panels) and drives the state reducer directly to set up later scenes.
  * Screenshots land in `qa-output/engine-*.png` at the design size, one canvas pixel per pixel.
  */
-test.use({
-  viewport: { width: 1920, height: 1080 },
-  // Headless Chromium falls back to software WebGL (about 2 fps at this size, which stretches
-  // every walk past the timeouts). These flags let it use the machine's GPU through ANGLE.
-  launchOptions: { args: ['--use-angle=d3d11', '--ignore-gpu-blocklist'] },
-});
+test.use({ viewport: { width: 1920, height: 1080 } });
 test.describe.configure({ mode: 'serial' });
 
 const OUT = 'qa-output';
@@ -44,16 +39,18 @@ async function idle(page: Page, timeout = 15_000): Promise<void> {
   await page.waitForTimeout(80);
 }
 
-/** Dispatch reducer actions without animation; every listed action must change the state. */
+/** Drive the reducer without animation; every listed step must change the state as asked. */
 async function drive(page: Page, steps: readonly Step[]): Promise<void> {
   const failed = await page.evaluate((list: Step[]) => {
     const { store, scene } = window.__rustCity!;
     for (const step of list) {
       if ('at' in step) {
-        const pose = { roomId: store.state.tock.roomId, feet: { x: step.at[0], y: step.at[1] }, height: step.height ?? 'normal' };
-        store.dispatch({ type: 'set-pose', pose });
+        // A legal route by the state's own rules (crouch, short path, then the wanted height).
+        const feet = { x: step.at[0], y: step.at[1] };
+        const height = step.height ?? 'normal';
+        const moved = scene.debugTeleport(feet, height);
         const now = store.state.tock;
-        if (now.feet.x !== pose.feet.x || now.feet.y !== pose.feet.y || now.height !== pose.height) return `pose refused: ${JSON.stringify(step)}`;
+        if (!moved || now.feet.x !== feet.x || now.feet.y !== feet.y || now.height !== height) return `pose refused: ${JSON.stringify(step)}`;
       } else if (!store.dispatch(step)) {
         return `no change: ${JSON.stringify(step)}`;
       }

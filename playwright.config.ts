@@ -17,6 +17,9 @@ export default defineConfig({
     viewport: { width: 1280, height: 720 },
     deviceScaleFactor: 1,
     trace: 'off',
+    // Headless Chromium otherwise falls back to software WebGL (about 2 fps at 1920×1080, which
+    // stretches every walk past the timeouts). These flags let it use the GPU through ANGLE.
+    launchOptions: { args: ['--use-angle=d3d11', '--ignore-gpu-blocklist'] },
   },
   // Uses the dev server already running on the port, or starts one for the run.
   webServer: {

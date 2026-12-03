@@ -407,8 +407,16 @@ export class RoomScene extends Phaser.Scene implements BarHost, PanelHost, Debug
     this.commitPose();
   }
 
+  /**
+   * Record where Tock stands. The state accepts one straight legal segment (or one height step in
+   * place) per commit, so walking commits at every waypoint. If it refuses, show what it kept.
+   */
   private commitPose(): void {
-    this.store.dispatch({ type: 'set-pose', pose: this.pose() });
+    const pose = this.pose();
+    this.store.dispatch({ type: 'set-pose', pose });
+    const kept = this.store.state.tock;
+    if (kept.roomId !== pose.roomId) return;
+    if (kept.feet.x !== pose.feet.x || kept.feet.y !== pose.feet.y) this.placeTock(kept.feet);
   }
 
   private async walkTo(target: Point, pending: Pending | null): Promise<void> {
@@ -450,9 +458,16 @@ export class RoomScene extends Phaser.Scene implements BarHost, PanelHost, Debug
       if (next === undefined) break;
       const gap = distance(feet, next);
       if (gap <= budget) {
-        feet = next;
         budget -= gap;
         walk.points.shift();
+        this.placeTock(next);
+        this.commitPose();
+        feet = this.tock.feet;
+        if (feet !== next && (feet.x !== next.x || feet.y !== next.y)) {
+          // The state refused the segment: stop where it kept him.
+          walk.points.length = 0;
+          break;
+        }
       } else {
         this.tock.face(next.x - feet.x);
         feet = { x: feet.x + ((next.x - feet.x) / gap) * budget, y: feet.y + ((next.y - feet.y) / gap) * budget };
@@ -770,6 +785,31 @@ export class RoomScene extends Phaser.Scene implements BarHost, PanelHost, Debug
     this.loadRoom();
     this.openPanelFromState();
     this.checkEnding();
+  }
+
+  /**
+   * Move Tock for the QA check by the state's own rules, without animation: crouch, follow the
+   * short route one legal segment at a time, then step to the wanted height. False if refused.
+   */
+  debugTeleport(feet: Point, height: Height): boolean {
+    const store = this.store;
+    const stepHeight = (target: Height): boolean => {
+      while (store.state.tock.height !== target) {
+        const now = store.state.tock;
+        const have = HEIGHTS.indexOf(now.height);
+        const next = HEIGHTS[have + (HEIGHTS.indexOf(target) > have ? 1 : -1)];
+        if (next === undefined || !store.dispatch({ type: 'set-pose', pose: { ...now, height: next } })) return false;
+      }
+      return true;
+    };
+    if (!stepHeight('short')) return false;
+    const { roomId, feet: from } = store.state.tock;
+    const plan = planWalk(this.manifest.rooms[roomId], from, feet, 'short');
+    if (plan.kind !== 'complete') return false;
+    for (const point of plan.waypoints) {
+      if (!store.dispatch({ type: 'set-pose', pose: { roomId, feet: point, height: 'short' } })) return false;
+    }
+    return stepHeight(height);
   }
 
   /** What the QA check needs to aim real pointer input and wait for animations. */
