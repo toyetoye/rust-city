@@ -4,3 +4,7 @@ dist/
 .claude/worktrees/
 .worktrees/
 *.log
+.forge/
+qa-output/
+test-results/
+playwright-report/
