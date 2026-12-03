@@ -26,7 +26,7 @@ Three rooms in a row. Every exit works in both directions at all times.
 | ID | Room | Needs height | What happens |
 |---|---|---|---|
 | `r1.wire` | R1 | tall | Take the copper wire coil from the bridge railing |
-| `r1.grate` | R1 | short | Look: a glint in the drain water, out of arm's reach. With the magnet line: fish out the handwheel |
+| `r1.grate` | R1 | short | Look: the metallic glint of a handwheel in the drain water, out of arm's reach. No bubble names a tool. With the magnet line: fish out the handwheel |
 | `r1.lamp` | R1 | tall | Empty socket. With the bulb: fit it. Lights at once if the circuit is closed, otherwise when it closes |
 | `r2.cart` | R2 | short | Take the horseshoe magnet stuck under the handcart |
 | `r2.keeper` | R2 | normal | The Scale-keeper's arm squeals. Bubble: a balance with an oil can in one pan and the bulb in the other. With the oil can: trade for the bulb |
@@ -35,7 +35,7 @@ Three rooms in a row. Every exit works in both directions at all times.
 | `r2.fuseboard` | R2 | normal | Steam off: a brass shutter covers it; bubble shows a slack pressure gauge. Steam on: opens the contact-board mini-game |
 | `r3.shelf` | R3 | tall | On the near side of the leak. Take the oil can |
 | `r3.leak` | R3 | short to pass | A steam leak crosses the walkway at head height. Walking in at normal height stops Tock at its edge with a flinch; crouched he passes under |
-| `r3.manifold` | R3 | normal | On the far side of the leak. Without the wheel: bubble of the bare stem and a wheel outline. With the handwheel: fit it. Wheel fitted: opens the valve mini-game |
+| `r3.manifold` | R3 | normal | On the far side of the leak; its stand-point is outside the leak's low zone. Without the wheel: bubble of the bare stem and a wheel outline. With the handwheel: fit it. Wheel fitted: opens the valve mini-game |
 
 ## Items
 
@@ -73,6 +73,9 @@ Two branches that can be done in either order and interleaved. The shortest play
 5. Mini-games can be left at any time, keep their arrangement when left, have no fail state, and latch when solved (a pawl clunks and the panel stops accepting input).
 6. `r2.fuseboard` cannot be opened before `steam.on`; `r3.manifold` cannot be opened before `manifold.wheelFitted`.
 7. Nothing in the slice moves on a timer except cosmetic animation; the steam leak is constant, not rhythmic.
+8. `r3.leak` is a low zone that spans the walkway but ends before `r3.manifold`'s stand-point. Tock crawls under it short, comes out the far side, and stands back up to normal there to work the manifold. No hotspot's stand-point in the slice lies inside a low zone.
+9. **Flit.** In R2 and R3, while that room has a step whose prerequisites are all met, Flit circles slowly near (not on) that step's hotspot, dim and small, and cannot be clicked. With several such steps he picks the one listed first in the Hotspots table. If the room has none, he is not there. He is absent from R1 until the ending.
+10. **Lightbulb hint for the grate.** The Tier 1 hint in R1, while the handwheel is still in the drain and Tock holds no magnet line, is a bubble of the magnet's outline dangling into the grate. This is the only place the magnet outline is shown.
 
 ## Mini-games
 
@@ -86,16 +89,16 @@ Two branches that can be done in either order and interleaved. The shortest play
 |---|---|---|---|
 | Rooms | 3 | | |
 | Interactions on the shortest path | 10 | | |
-| Room changes on the shortest path | 6 | | whether backtracking feels like a chore |
+| Room changes on the shortest path | 6 | | whether backtracking still feels like a chore with double-click exits |
 | Valve wheel positions | 4 | per wheel | players brute-forcing (64 combinations) instead of reading gauges |
 | Gauge settle time before solve | 0.6 | s | accidental solves while spinning through |
 | Contact board size | 4×4 | bars | time to solve; target 1–3 minutes |
 | Contact board minimum turns | ≥ 6 | turns | |
-| First-time completion | 15–25 | minutes | [ASSUMPTION] |
+| First-time completion | 15–25 | minutes | |
 
 ## Teaching order
 1. `r1.wire` glints overhead beside the start: clicking it walks Tock under it, he reaches and falls short, and after the second miss a bubble shows him stretching. Teaches reach, then stretch, alone.
-2. `r1.grate` glints at his feet a few steps on. Teaches crouch alone, and plants the need for something long and grabby.
+2. `r1.grate` glints at his feet a few steps on. Teaches crouch alone, and plants the need for something long and grabby. The glint is all the first look gives.
 3. R2 tests each again (`r2.cart` short, `r2.vent` tall) and introduces trading and a locked panel.
 4. R3 combines them: crouch while walking under the leak, then stretch for the shelf.
 5. Combining is prompted by an idle daydream bubble of the magnet meeting the wire, once both are held.
@@ -108,14 +111,15 @@ Two branches that can be done in either order and interleaved. The shortest play
 ## Edge cases
 - Bulb fitted before the circuit is closed: the bulb sits dark; the lamp lights the moment `circuit.closed` is set.
 - Player combines magnet and wire before ever seeing the grate: fine, the line simply waits in the bar.
-- Player holds the handwheel but walks into the leak standing: flinch back, wheel kept.
+- Player holds the handwheel but walks into the leak standing: flinch at the zone's edge, wheel kept.
+- Player crawls under the leak and clicks the manifold while still short: Tock is at the stand-point but too low, cranes and falls short; stretching to normal there is allowed because the stand-point is outside the low zone.
+- Leaving R3 from the manifold side by double-clicking the exit while at normal height: the leak is in the way, so the skip is refused and the ordinary walk stops at the leak ([reach and stretch](../reach-and-stretch/design.md)).
 - Reload mid mini-game: the saved arrangement is restored; a solved panel stays solved.
 - Ending trigger while a mini-game overlay is open (contact board solved in R2): overlay closes first, ending waits for R1.
 
 ## Open questions
-- [ASSUMPTION] The glint under the grate is enough of a clue that the thing down there is iron. If playtests say no, the grate bubble shows the magnet outline.
-- [ASSUMPTION] Six room changes is acceptable. If not, add double-click on an exit to skip the walk.
-- Should Flit be visible in R2 and R3 as a breadcrumb toward unfinished work?
+- [ASSUMPTION] Flit follows steps that can be done now, not steps still locked. If players read his absence as "this room is finished", he could instead wait by the exit that leads toward work.
 
 ## History
 - 2026-12-03: designed.
+- 2026-12-03: PM rulings: Flit breadcrumb, grate shows the glint only, manifold stand-point stated to be outside the leak, completion time locked.

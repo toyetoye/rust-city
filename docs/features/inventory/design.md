@@ -15,7 +15,7 @@ Tock keeps what he finds in a hatch in his chest. The player sees it as a rusty 
 5. **Use.** Each hotspot lists the items it accepts in its current state. An accepted item is consumed and the hotspot's script runs. Anything else makes Tock shake his head and the item springs back.
 6. **Nothing is wasted.** An item leaves the inventory only through a successful recipe or an accepted use. There is no drop, no trash, and no hotspot that eats a wrong item.
 7. Slots keep their order; a gap left by a used item is closed by sliding later items left.
-8. Dragging is disabled during mini-games, pickups and room transitions.
+8. A drag cannot start during a pickup, a use or trade animation, a mini-game or a room transition: a press on a slot then does nothing and is not queued. Starting a drag while Tock is still walking toward a pickup or a use cancels that pending action and stops him where he is; the item meant for the use stays in its slot. Together these mean an item never arrives while another is on the cursor.
 
 The slice's items and its single recipe are listed in [the slice note](../lamp-quarter-slice/design.md#items).
 
@@ -36,11 +36,14 @@ The slice's items and its single recipe are listed in [the slice note](../lamp-q
 - An item dragged onto a hotspot Tock cannot reach: he walks there first; if the use then fails for height, the item springs back and the usual miss feedback plays.
 - The bar's reveal band overlaps high hotspots in some rooms: a click (not a drag) on a hotspot under the open bar goes to the bar; room art keeps grab points below the band.
 - Save and load restore the slot order exactly.
-- A new item arriving while another is being dragged takes the next free slot; the drag continues.
+- Pressing a slot while a new item is still flying to the bar: nothing happens until the item has landed (rule 8).
+
+## Non-goals
+- Clicking a slot without dragging does nothing in the slice. A wordless examine close-up is deferred until after it.
 
 ## Open questions
 - [ASSUMPTION] Items are consumed on use. A reusable tool would need a "kept on use" marker per hotspot; none exists in the slice.
-- Should clicking a slot without dragging show a close-up of the item (a wordless "examine")?
 
 ## History
 - 2026-12-03: designed.
+- 2026-12-03: PM rulings: examine deferred; rule 8 reworded so no item can arrive mid-drag.
